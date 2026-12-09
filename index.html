@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap">
-<link rel="stylesheet" href="cuqu.css?v=12">
+<link rel="stylesheet" href="cuqu.css?v=15">
 </head>
 <body>
 
@@ -144,6 +144,45 @@
       </div>
     </div>
   </section>
+
+  <!-- Galería. Fotos de muestra (Unsplash) hasta tener las propias: cambiar src y alt de cada <img>. -->
+  <section class="galeria" id="galeria" aria-roledescription="carrusel" aria-label="Galería de fotos" data-aria-en="Photo gallery">
+    <div class="wrap">
+      <p class="eyebrow" data-en="Gallery">Galería</p>
+      <h2 style="margin-top:14px" data-en="What our work looks like">Así se ve lo que hacemos</h2>
+    </div>
+    <div class="gal-viewport">
+      <ul class="gal-track" id="gal-track">
+        <li class="gal-slide"><img src="https://images.unsplash.com/photo-1766932901295-d4185660341b?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="Personas grandes y chicas haciendo manualidades en un taller" data-alt-en="Adults and children doing crafts at a workshop" loading="lazy" width="1400" height="933"></li>
+        <li class="gal-slide"><img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="Grupo conversando alrededor de una mesa de trabajo" data-alt-en="A group talking around a work table" loading="lazy" width="1400" height="788"></li>
+        <li class="gal-slide"><img src="https://images.unsplash.com/photo-1652971876875-05db98fab376?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="Voluntaries trabajando al aire libre junto a un río" data-alt-en="Volunteers working outdoors by a river" loading="lazy" width="1400" height="980"></li>
+        <li class="gal-slide"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="Manos apiladas en el centro de una ronda" data-alt-en="Hands stacked together in a circle" loading="lazy" width="1400" height="933"></li>
+        <li class="gal-slide"><img src="https://images.unsplash.com/photo-1762148929176-b3a13d9e5ef3?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="Mural comunitario con retratos de niñes en una pared del barrio" data-alt-en="Community mural with portraits of children on a neighborhood wall" loading="lazy" width="1400" height="857"></li>
+        <li class="gal-slide"><img src="https://images.unsplash.com/photo-1761250027507-c0be614c0254?w=1400&amp;q=75&amp;auto=format&amp;fit=crop" alt="Encuentro con mucha gente reunida en un salón" data-alt-en="A gathering with many people in a hall" loading="lazy" width="1400" height="789"></li>
+      </ul>
+    </div>
+    <div class="wrap gal-controles">
+      <div class="gal-dots" id="gal-dots"></div>
+      <div class="gal-flechas">
+        <button type="button" class="gal-btn" id="gal-prev" aria-label="Foto anterior" data-aria-en="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="gal-btn" id="gal-next" aria-label="Foto siguiente" data-aria-en="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visor a pantalla completa de la galería (lo arma y lo maneja cuqu.js) -->
+  <dialog class="visor" id="visor" aria-label="Galería a pantalla completa" data-aria-en="Full-screen gallery">
+    <div class="visor-barra">
+      <span class="visor-contador" id="visor-contador" aria-live="polite"></span>
+      <button type="button" class="visor-btn" id="visor-cerrar" aria-label="Cerrar" data-aria-en="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="visor-escena">
+      <button type="button" class="visor-btn visor-prev" id="visor-prev" aria-label="Foto anterior" data-aria-en="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <figure class="visor-figura"><img id="visor-img" src="" alt=""><figcaption id="visor-epigrafe"></figcaption></figure>
+      <button type="button" class="visor-btn visor-next" id="visor-next" aria-label="Foto siguiente" data-aria-en="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="visor-miniaturas" id="visor-miniaturas"></div>
+  </dialog>
 
   <section class="lineas" id="como">
     <div class="wrap">
@@ -318,7 +357,7 @@
   </div>
 </footer>
 
-<script src="cuqu.js?v=5"></script>
+<script src="cuqu.js?v=8"></script>
 
 </body>
 </html>
